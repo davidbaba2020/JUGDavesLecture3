@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║  jugClass — Java University Group Class Teaching Application     ║
+    ║                                                                  ║
+    ║  Maven Coordinates (uniquely identify this project):             ║
+    ║    groupId    : reverse-domain of your organisation              ║
+    ║    artifactId : the jar/project name (kebab-case)                ║
+    ║    version    : semantic versioning  major.minor.patch           ║
+    ╚══════════════════════════════════════════════════════════════════╝
+    -->
+    <groupId>com.jugclass</groupId>
+    <artifactId>jugClass</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>jugClass</name>
+    <description>
+        Interactive Java teaching console for JUG (Java User Group) classes.
+        Covers Arrays, Exceptions, Generics, Collections, Functional
+        Programming / Lambdas and Streams — ordered for progressive learning.
+    </description>
+
+    <!-- ── Global Properties ───────────────────────────────────────
+         Define once here; Maven plugins pick them up automatically.
+         ${java.version} is referenced in both the compiler plugin
+         and the properties below so you only change it in one place.
+    ─────────────────────────────────────────────────────────────── -->
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+    <!-- ── Dependencies ────────────────────────────────────────────
+         scope="test" means the jar is on the classpath ONLY during
+         'mvn test' — it is never bundled into the output jar.
+    ─────────────────────────────────────────────────────────────── -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- ── Build Plugins ───────────────────────────────────────── -->
+    <build>
+        <plugins>
+
+            <!-- Compiler: controls javac flags -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+
+            <!-- Surefire: runs JUnit 5 tests with 'mvn test' -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+
+            <!-- Jar: embed Main-Class so jar is directly runnable -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.jugclass.Main</mainClass>
+                        </manifest>
+                    </archive>
+                    <finalName>jugClass</finalName>
+                </configuration>
+            </plugin>
+
+            <!-- Exec: run without building a jar — 'mvn exec:java' -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.jugclass.Main</mainClass>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
